@@ -1,3 +1,3 @@
-export const SITE_TITLE = 'George P';
-export const SITE_DESCRIPTION = 'Personal website of George Prichard';
-
+export const SITE_TITLE = 'George Prichard';
+export const SITE_DESCRIPTION =
+  'George Prichard: personal website, with research papers, blog posts and side projects.';

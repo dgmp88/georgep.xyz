@@ -7,15 +7,16 @@ import { SITE_TITLE } from '../consts';
 interface Props {
   title: string;
   date: Date;
+  description?: string;
 }
 
-const { title, date } = Astro.props;
+const { title, date, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={`${title} | ${SITE_TITLE}`} />
+    <BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
   </head>
   <body>
     <Background />
