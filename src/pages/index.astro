@@ -3,12 +3,27 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Background from '../components/Background.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// Tells search engines who this site is about and links the other profiles
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'George Prichard',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/images/me.jpg', Astro.site).href,
+  sameAs: [
+    'https://linkedin.com/in/george-prichard',
+    'https://github.com/dgmp88',
+    'https://scholar.google.com/citations?user=pBP3YMQAAAAJ',
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <Background />
@@ -20,10 +35,13 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
           <img
             class="w-full h-full object-cover object-top scale-110 translate-x-[4%]"
             src="/images/me.jpg"
-            alt="George"
+            alt="George Prichard"
           />
         </div>
         <h1 class="mt-8 font-display text-5xl sm:text-6xl">Hi, I'm George</h1>
+        <p class="mt-4 max-w-md text-white/70">
+          I'm George Prichard. Here you'll find my research papers, blog posts and a few side projects.
+        </p>
         <div class="mt-8 flex gap-3">
           <a
             class="btn rounded-full border-white/20 bg-white/5 text-white hover:bg-white/15"

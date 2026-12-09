@@ -3,11 +3,14 @@ import { getCollection } from 'astro:content';
 
 // Every static page plus every blog post, so new pages are picked up automatically
 const pages = import.meta.glob('./**/*.astro');
+// Pages kept off the sitemap (hidden from the nav or private)
+const EXCLUDE = ['/games/', '/concert_menu/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const pagePaths = Object.keys(pages)
     .filter((file) => !file.includes('['))
-    .map((file) => file.slice(1).replace(/\.astro$/, '').replace(/\/index$/, '') + '/');
+    .map((file) => file.slice(1).replace(/\.astro$/, '').replace(/\/index$/, '') + '/')
+    .filter((path) => !EXCLUDE.includes(path));
   const postPaths = (await getCollection('blog')).map((post) => `/blog/${post.id}/`);
 
   const urls = [...pagePaths, ...postPaths]

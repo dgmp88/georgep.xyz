@@ -14,9 +14,28 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
+
+// Meta description: frontmatter if set, else the first prose paragraph, trimmed
+function excerpt(body = '', max = 160) {
+  const para =
+    body
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !/^(#|<|!\[|```|import |\||-{3})/.test(p)) ?? '';
+  const text = para
+    .replace(/<[^>]*>/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, text.lastIndexOf(' ', max - 1)) + '…';
+}
+const description = post.data.description ?? excerpt(post.body);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} description={description}>
   <Content />
 </BlogPost>
 
